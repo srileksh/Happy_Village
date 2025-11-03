@@ -31,8 +31,8 @@ function BasicDetails() {
         houseDetails()
     }, [])
 
-    function handleClick(personalId, name, age, userid) {
-        navigate(`/member/${personalId} `, { state: { name, age, userid } })
+    function handleClick(  userid,age,name) {
+        navigate("/member", { state: { userid,age,name, panchayathName, wardNo } })
     }
 
     return (
@@ -205,7 +205,7 @@ function BasicDetails() {
                                         <td className="p-4">{member.Gender}</td>
                                         <td className="p-4">{member.Relation}</td>
                                         <td className="p-4  text-[#534ae6]  ">
-                                            <button onClick={() => handleClick(member.Name, member.Age, member.Userid)}>
+                                           <button onClick={() => handleClick( member.Userid, member.Age, member.Name)}>
                                                 View details
                                             </button>
                                         </td>

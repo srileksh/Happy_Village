@@ -19,7 +19,7 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await axios.post("https://wcfmvw9r-3000.inc1.devtunnels.ms/api/v1/admin/superLogin",
+      const response = await axios.post("https://happyvillage.publicvm.com/happyvillage/api/v1/admin/superLogin",
         {
           mobile: mobileno,
           password: passwd,
