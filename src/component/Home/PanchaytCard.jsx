@@ -12,7 +12,7 @@ function PanchaytCard({ data, onClick }) {
 
         <div onClick={onClick} className='w-[650px] border-0 rounded-2xl shadow-2xl pb-[20px] hover:-translate-y-2 duration-300 ease-in-out'>
             <div className='relative h-[200px]'>
-                <img className='w-[650px] h-full rounded-t-2xl ' src="aryad.png" alt="" />
+                <img className='w-[650px] h-full rounded-t-2xl ' src="alappy.jpg" alt="" />
                 <p className='absolute bottom-[15px] left-[15px] text-white font-extrabold text-[20px] lg:text-[25px] xl:text-[30px]'>{data.Panchayath}</p>
             </div>
             <div className='flex justify-around items-center mt-[20px] 2xl:mt-[30px]  '>

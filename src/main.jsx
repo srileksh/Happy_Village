@@ -47,7 +47,7 @@ const router = createBrowserRouter([
         path:'basic/:houseId', element:<BasicDetails/>
       },
       {
-        path:'member/:personalId', element:<Members/>
+        path:'member', element:<Members/>
       }
 
 

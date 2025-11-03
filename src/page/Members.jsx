@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import PersonalInfo from '../component/Members/PersonalInfo';
+
 import { FaArrowLeft } from "react-icons/fa6";
 import axios from 'axios';
 
@@ -11,15 +11,17 @@ function Members() {
     const location = useLocation()
     const params = useParams()
     console.log(params, location);
+    const [personaldata, setPersonalData] = useState({})
+    const { panchayathName, wardNo } = location.state || {}
+    const { name, age, userid } = location.state || {};
 
-    const { personalId } = params
-    const { name,age,userid } = location.state || {};
-  
+    console.log(location)
 
 
     const personalInfo = async () => {
         try {
-            const res = await axios.get(`https://wcfmvw9r-3000.inc1.devtunnels.ms/api/v1/admin/personalDetails?Name=${name}&Age=${age}&Userid=${userid}` );
+            const res = await axios.get(`https://wcfmvw9r-3000.inc1.devtunnels.ms/api/v1/admin/personalDetails?Name=${name}&Age=${age}&Userid=${userid}`);
+            setPersonalData(res.data)
         }
 
         catch {
@@ -30,6 +32,8 @@ function Members() {
         personalInfo()
     }, [])
 
+
+
     return (
         <div>
             <div className='py-[25px] px-[50px] lg:[80px] xl:px-[100px]'>
@@ -37,54 +41,83 @@ function Members() {
                     <p><FaArrowLeft /></p>
                     <p onClick={() => navigate(-1)}>Back to Dasboard</p>
                 </div>
-                <h1 className='text-[25px] lg:text-3xl font-bold mt-[15px]'>Member Details - Rajesh Kumar</h1>
-                <p className='mt-[10px]'>Member Details - Rajesh Kumar</p>
+                <h1 className='text-[25px] lg:text-3xl font-bold mt-[15px]'>Member Details -{personaldata.Name}</h1>
+                <p className='mt-[10px] font-semibold'>{panchayathName} - Ward {wardNo}</p>
+
                 <div className='flex gap-[25px]'>
                     <div className='w-[70%]'>
                         <div className='border-0 shadow-2xl mt-[20px] py-[30px] px-[20px] rounded-2xl '>
                             <h1 className='text-[20px] lg:text-[25px] font-bold'>Personal Information</h1>
                             <div className='grid grid-cols-2'>
                                 <div className='py-5'>
-                                    <p>Full Name</p>
-                                    <p>Rajesh Kumar</p>
-                                </div>
-                                <div className='py-5'>
-                                    <p>Relation</p>
-                                    <p>Head of Family</p>
-                                </div>
-                                <div className='py-5'>
-                                    <p>Age</p>
-                                    <p>45 years</p>
-                                </div>
-                                <div className='py-5'>
-                                    <p>Date of Birth</p>
-                                    <p>1979-05-15</p>
-                                </div>
-                                <div className='py-5'>
-                                    <p>Gender</p>
-                                    <p>Male</p>
-                                </div>
-                                <div className='py-5'>
-                                    <p>Marital Status</p>
-                                    <p>Married</p>
+                                    <p>Name</p>
+                                    <p>{personaldata.Name}</p>
                                 </div>
                                 <div className='py-5'>
                                     <p>Blood Group</p>
-                                    <p>B+</p>
+                                    <p>{personaldata.BloodGroup}</p>
                                 </div>
                                 <div className='py-5'>
-                                    <p>Religion</p>
-                                    <p>Hindu</p>
+                                    <p>Marrital Status</p>
+                                    <p>{personaldata.MarritalStatus}</p>
                                 </div>
                                 <div className='py-5'>
-                                    <p>Caste</p>
-                                    <p>General</p>
+                                    <p>Educational Qualification</p>
+                                    <p>{personaldata.EducationalQualification}</p>
                                 </div>
                                 <div className='py-5'>
-                                    <p>Nationality</p>
-                                    <p>Indian</p>
+                                    <p>CurrentlyWorking</p>
+                                    <p>{personaldata.CurrentlyWorking ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>SelfEmployement</p>
+                                    <p>{personaldata.SelfEmployement ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>Unemployed</p>
+                                    <p>{personaldata.Unemployed ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>PreviouslyEmployed</p>
+                                    <p>{personaldata.PreviouslyEmployed ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>FixedIncome</p>
+                                    <p>{personaldata.FixedIncome ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>Getting Pension</p>
+                                    <p>{personaldata.GettingPension ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>PhysicalChallenges</p>
+                                    <p>{personaldata.PhysicalChallenges ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>MentalChallenges</p>
+                                    <p>{personaldata.MentalChallenges ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>FinancialLiability</p>
+                                    <p>{personaldata.FinancialLiability ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>Bedridden</p>
+                                    <p>{personaldata.Bedridden ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>Bedridden</p>
+                                    <p>{personaldata.Bedridden ? "Yes" : "No"}</p>
+                                </div>
+                                <div className='py-5'>
+                                    <p>Depression and Stress</p>
+                                    <p>{personaldata.DepressionandStress ? "Yes" : "No"}</p>
                                 </div>
 
+                                <div className='py-5'>
+                                    <p>Regular Medicine</p>
+                                    <p>{personaldata.RegularMedicine ? "Yes" : "No"}</p>
+                                </div>
 
 
                             </div>
